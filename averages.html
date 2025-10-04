@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistical Averages Tutorial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary': '#4f46e5',
+                        'secondary': '#10b981',
+                        'background': '#f3f4f6',
+                        'card-bg': '#ffffff',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        .slide {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .icon {
+            display: inline-block;
+            width: 1.25rem;
+            height: 1.25rem;
+            stroke-width: 2;
+            stroke: currentColor;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        /* Custom scrollbar for better visual */
+        .content-box::-webkit-scrollbar {
+            width: 8px;
+        }
+        .content-box::-webkit-scrollbar-track {
+            background: #e5e7eb;
+            border-radius: 10px;
+        }
+        .content-box::-webkit-scrollbar-thumb {
+            background: #a1a1aa;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen p-4 flex justify-center items-start">
+
+    <div id="tutorial-container" class="w-full max-w-4xl bg-card-bg shadow-2xl rounded-xl overflow-hidden my-8">
+
+        <!-- Header -->
+        <header class="bg-primary text-white p-6 rounded-t-xl">
+            <h1 class="text-3xl font-bold">Statistical Averages: Mean, Median, Mode</h1>
+            <p class="mt-1 text-primary-200">A step-by-step interactive tutorial.</p>
+        </header>
+
+        <!-- Slide Content Area -->
+        <div class="p-6 md:p-10 min-h-[500px] content-box overflow-y-auto">
+            <div id="slide-display">
+                <!-- Slides will be injected here -->
+            </div>
+        </div>
+
+        <!-- Navigation and Indicator -->
+        <footer class="bg-gray-100 p-4 flex justify-between items-center border-t border-gray-200">
+            <button id="prev-btn" onclick="changeSlide(-1)" disabled class="flex items-center space-x-2 px-4 py-2 bg-gray-300 text-gray-700 rounded-lg font-semibold hover:bg-gray-400 disabled:opacity-50 transition duration-150">
+                <!-- Left Arrow Icon -->
+                <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Previous</span>
+            </button>
+            <span id="slide-indicator" class="text-gray-600 font-medium">Slide 1 of 6</span>
+            <button id="next-btn" onclick="changeSlide(1)" class="flex items-center space-x-2 px-4 py-2 bg-secondary text-white rounded-lg font-semibold hover:bg-secondary/90 transition duration-150">
+                <span>Next</span>
+                <!-- Right Arrow Icon -->
+                <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+        </footer>
+
+    </div>
+
+    <script type="text/javascript">
+        let currentSlide = 0;
+        const slides = [
+            // SLIDE 1: Introduction
+            {
+                title: "Introduction: What are Averages?",
+                content: `
+                    <p class="text-lg mb-4">Statistical averages are tools used to summarize a large set of numbers (data) with a single, representative value. They help us understand what is "typical" or "central" about the data.</p>
+                    <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4 mt-6">
+                        <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-primary shadow-sm flex-1">
+                            <h3 class="font-bold text-primary text-xl mb-2">The Three Types of Averages</h3>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700">
+                                <li><strong>Mean:</strong> The classic "average" (used when you need a balanced summary).</li>
+                                <li><strong>Median:</strong> The exact middle value (used when data has extreme outliers).</li>
+                                <li><strong>Mode:</strong> The most frequent value (used for non-numeric data, like preferences).</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-primary shadow-sm flex-1">
+                           <h3 class="font-bold text-primary text-xl mb-2">Key Concept</h3>
+                           <p>All three methods locate the **center** of a dataset, but they calculate that center in different ways.</p>
+                           <p class="mt-2 text-sm italic">Let's learn how to calculate each one!</p>
+                       </div>
+                    </div>
+                `
+            },
+
+            // SLIDE 2: Mean
+            {
+                title: "1. The Mean (The Arithmetic Average)",
+                content: `
+                    <p class="text-lg mb-4">The **Mean** is the most common average. To find it, you add up all the numbers and divide by how many numbers there are.</p>
+                    <div class="p-6 bg-yellow-50 rounded-lg border-l-4 border-yellow-500 shadow-inner">
+                        <h3 class="font-bold text-xl mb-2 text-yellow-700">Formula for the Mean ($\bar{x}$)</h3>
+                        <p class="text-2xl font-mono text-center my-4">$$\\bar{x} = \\frac{\\text{Sum of all numbers}}{\\text{Total count of numbers}}$$</p>
+                    </div>
+
+                    <h4 class="font-semibold text-gray-700 mt-6 mb-2">Example Dataset:</h4>
+                    <p class="mb-4 text-xl font-mono p-2 bg-gray-100 rounded">Scores: 8, 10, 5, 7</p>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li>**Sum:** $8 + 10 + 5 + 7 = 30$</li>
+                        <li>**Count:** There are 4 scores.</li>
+                        <li>**Calculate:** $30 \div 4 = 7.5$</li>
+                    </ol>
+                    <p class="mt-4 text-xl font-bold text-secondary">The Mean is 7.5</p>
+                `
+            },
+
+            // SLIDE 3: Median
+            {
+                title: "2. The Median (The Middle Value)",
+                content: `
+                    <p class="text-lg mb-4">The **Median** is the value that is exactly in the middle of a dataset. It is resistant to outliers (very high or very low numbers).</p>
+                    <div class="p-6 bg-purple-50 rounded-lg border-l-4 border-purple-500 shadow-inner">
+                        <h3 class="font-bold text-xl mb-2 text-purple-700">The Golden Rule for Median:</h3>
+                        <p>You **MUST** order the data from smallest to largest first!</p>
+                    </div>
+
+                    <h4 class="font-semibold text-gray-700 mt-6 mb-2">Example 1: Odd Number of Values</h4>
+                    <p class="mb-2 text-xl font-mono p-2 bg-gray-100 rounded">Data: 11, 2, 8, 5, 9</p>
+                    <p class="font-mono text-lg text-primary">Ordered: 2, 5, <u>8</u>, 9, 11</p>
+                    <p class="text-sm italic">The middle value is 8.</p>
+
+                    <h4 class="font-semibold text-gray-700 mt-6 mb-2">Example 2: Even Number of Values</h4>
+                    <p class="mb-2 text-xl font-mono p-2 bg-gray-100 rounded">Data: 1, 6, 9, 10</p>
+                    <p class="font-mono text-lg text-primary">Ordered: 1, <u>6, 9</u>, 10</p>
+                    <p>There are two middle numbers (6 and 9). You must find the **mean of these two**:</p>
+                    <p class="font-mono text-xl text-center mt-2">$$\\frac{6 + 9}{2} = 7.5$$</p>
+                    <p class="mt-4 text-xl font-bold text-secondary">The Median is 7.5</p>
+                `
+            },
+
+            // SLIDE 4: Mode
+            {
+                title: "3. The Mode (The Most Frequent Value)",
+                content: `
+                    <p class="text-lg mb-4">The **Mode** is the number that appears most often in a dataset. It's the easiest to find!</p>
+
+                    <h4 class="font-semibold text-gray-700 mt-6 mb-2">Example 1: Single Mode</h4>
+                    <p class="mb-2 text-xl font-mono p-2 bg-gray-100 rounded">Data: 3, 5, 5, 8, 9, 5, 12</p>
+                    <p class="font-mono text-lg text-primary">The number **5** appears three times, more than any other number.</p>
+                    <p class="mt-2 text-xl font-bold text-secondary">The Mode is 5</p>
+
+                    <h4 class="font-semibold text-gray-700 mt-6 mb-2">Example 2: Multiple Modes (Bimodal)</h4>
+                    <p class="mb-2 text-xl font-mono p-2 bg-gray-100 rounded">Data: 1, 2, 2, 5, 8, 8, 10</p>
+                    <p class="font-mono text-lg text-primary">Both **2** and **8** appear twice. They are tied for the highest frequency.</p>
+                    <p class="mt-2 text-xl font-bold text-secondary">The Modes are 2 and 8</p>
+
+                    <h4 class="font-semibold text-gray-700 mt-6 mb-2">Example 3: No Mode</h4>
+                    <p class="mb-2 text-xl font-mono p-2 bg-gray-100 rounded">Data: 1, 4, 6, 8, 10</p>
+                    <p class="font-mono text-lg text-primary">Every number appears exactly once. There is no number that appears "most often."</p>
+                    <p class="mt-2 text-xl font-bold text-secondary">There is No Mode</p>
+                `
+            },
+
+            // SLIDE 5: Calculator
+            {
+                title: "Interactive Calculator: Test Your Data!",
+                content: `
+                    <p class="text-lg mb-6">Use this calculator to practice with your own datasets. Enter a list of numbers, separated by commas (e.g., 10, 5, 8, 12, 5, 20).</p>
+
+                    <div class="bg-card-bg p-6 rounded-lg shadow-xl border border-gray-200">
+                        <label for="data-input" class="block text-sm font-medium text-gray-700 mb-2">Enter your numbers (comma-separated):</label>
+                        <input type="text" id="data-input" placeholder="e.g., 10, 15, 20, 15, 5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-150 text-xl mb-4">
+                        
+                        <button onclick="calculateAverages()" class="w-full px-4 py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition duration-150 shadow-md flex items-center justify-center space-x-2">
+                            <!-- Calculator Icon -->
+                            <svg class="icon text-white" viewBox="0 0 24 24"><path d="M21 21l-6-6M9 3v4M3 9h4"></path><circle cx="9" cy="9" r="7"></circle></svg>
+                            <span>Calculate Averages</span>
+                        </button>
+
+                        <div id="results" class="mt-6 space-y-3 p-4 bg-gray-50 rounded-lg border-t-2 border-primary">
+                            <p id="calc-error" class="text-red-600 font-semibold hidden">Please enter valid, comma-separated numbers.</p>
+                            <p class="text-lg font-semibold text-gray-700">Results:</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div class="p-3 bg-white rounded-lg border border-gray-200 shadow-sm">
+                                    <p class="text-xs text-gray-500 uppercase">Mean</p>
+                                    <p id="result-mean" class="text-2xl font-bold text-primary">-</p>
+                                </div>
+                                <div class="p-3 bg-white rounded-lg border border-gray-200 shadow-sm">
+                                    <p class="text-xs text-gray-500 uppercase">Median</p>
+                                    <p id="result-median" class="text-2xl font-bold text-secondary">-</p>
+                                </div>
+                                <div class="p-3 bg-white rounded-lg border border-gray-200 shadow-sm">
+                                    <p class="text-xs text-gray-500 uppercase">Mode</p>
+                                    <p id="result-mode" class="text-2xl font-bold text-indigo-500">-</p>
+                                </div>
+                            </div>
+                            <p id="calc-sorted" class="mt-2 text-sm text-gray-600 italic"></p>
+                        </div>
+                    </div>
+                `
+            },
+
+            // SLIDE 6: Quiz Setup
+            {
+                title: "Final Challenge: Practice Quiz!",
+                content: `
+                    <p class="text-lg mb-6">You've learned the three types of averages! Now let's test your skills with a short, guided practice quiz. Get a piece of paper and pencil ready!</p>
+
+                    <div class="space-y-6">
+                        <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
+                            <h3 class="font-bold text-xl text-green-700 mb-2">Mean Problems (2)</h3>
+                            <p class="font-mono text-lg"><strong>1.</strong> Find the mean of: 10, 15, 5, 20</p>
+                            <p class="font-mono text-lg mt-2"><strong>2.</strong> Find the mean of: 3, 3, 3, 15</p>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
+                            <h3 class="font-bold text-xl text-yellow-700 mb-2">Median Problems (2)</h3>
+                            <p class="font-mono text-lg"><strong>3.</strong> Find the median of: 7, 2, 10, 1, 5</p>
+                            <p class="font-mono text-lg mt-2"><strong>4.</strong> Find the median of: 10, 5, 1, 4</p>
+                        </div>
+                        <div class="p-4 bg-red-50 rounded-lg border-l-4 border-red-500">
+                            <h3 class="font-bold text-xl text-red-700 mb-2">Mode Problems (2)</h3>
+                            <p class="font-mono text-lg"><strong>5.</strong> Find the mode of: 1, 5, 5, 8, 9, 1</p>
+                            <p class="font-mono text-lg mt-2"><strong>6.</strong> Find the mode of: 10, 12, 10, 8, 12, 10</p>
+                        </div>
+                    </div>
+                    
+                    <p class="mt-8 text-center text-lg font-semibold text-primary">
+                        Ready to check your answers? Let's go through them together!
+                    </p>
+                `
+            }
+        ];
+
+        // --- Core Calculator Functions ---
+
+        function parseData(input) {
+            // Converts comma-separated string to array of numbers
+            return input
+                .split(',')
+                .map(n => parseFloat(n.trim()))
+                .filter(n => !isNaN(n));
+        }
+
+        function calculateMean(data) {
+            if (data.length === 0) return 0;
+            const sum = data.reduce((a, b) => a + b, 0);
+            return sum / data.length;
+        }
+
+        function calculateMedian(data) {
+            if (data.length === 0) return 0;
+            const sorted = [...data].sort((a, b) => a - b);
+            const mid = Math.floor(sorted.length / 2);
+
+            if (sorted.length % 2 === 0) {
+                // Even number of elements: average the two middle numbers
+                return (sorted[mid - 1] + sorted[mid]) / 2;
+            } else {
+                // Odd number of elements: return the middle number
+                return sorted[mid];
+            }
+        }
+
+        function calculateMode(data) {
+            if (data.length === 0) return 'N/A';
+            const counts = {};
+            data.forEach(n => {
+                counts[n] = (counts[n] || 0) + 1;
+            });
+
+            let mode = [];
+            let maxCount = 0;
+
+            for (const key in counts) {
+                const count = counts[key];
+                if (count > maxCount) {
+                    maxCount = count;
+                    mode = [parseFloat(key)];
+                } else if (count === maxCount) {
+                    mode.push(parseFloat(key));
+                }
+            }
+            
+            // If every number appears only once, there is no mode.
+            if (maxCount <= 1 && data.length > 1) {
+                return 'No Mode';
+            }
+
+            return mode.join(', ');
+        }
+
+        function calculateAverages() {
+            const inputElement = document.getElementById('data-input');
+            const errorElement = document.getElementById('calc-error');
+            const results = document.getElementById('results');
+
+            errorElement.classList.add('hidden');
+            
+            const rawData = inputElement.value;
+            if (!rawData) {
+                document.getElementById('result-mean').textContent = '-';
+                document.getElementById('result-median').textContent = '-';
+                document.getElementById('result-mode').textContent = '-';
+                document.getElementById('calc-sorted').textContent = 'Please enter data.';
+                return;
+            }
+
+            const data = parseData(rawData);
+            
+            if (data.length === 0) {
+                errorElement.classList.remove('hidden');
+                document.getElementById('result-mean').textContent = '-';
+                document.getElementById('result-median').textContent = '-';
+                document.getElementById('result-mode').textContent = '-';
+                document.getElementById('calc-sorted').textContent = '';
+                return;
+            }
+
+            const sortedData = [...data].sort((a, b) => a - b);
+
+            document.getElementById('result-mean').textContent = calculateMean(data).toFixed(2);
+            document.getElementById('result-median').textContent = calculateMedian(data);
+            document.getElementById('result-mode').textContent = calculateMode(data);
+            document.getElementById('calc-sorted').textContent = 'Sorted Data: ' + sortedData.join(', ');
+        }
+        
+        // --- Slide Navigation Functions ---
+
+        function renderSlide(index) {
+            const container = document.getElementById('slide-display');
+            const slide = slides[index];
+
+            container.innerHTML = `
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 border-b-2 border-primary pb-2">${slide.title}</h2>
+                <div class="slide-content text-gray-700 leading-relaxed">${slide.content}</div>
+            `;
+            
+            // Re-render math expressions (required for LaTeX rendering)
+            if (typeof MathJax !== 'undefined') {
+                MathJax.typeset();
+            }
+
+            // Update footer
+            document.getElementById('slide-indicator').textContent = `Slide ${index + 1} of ${slides.length}`;
+            document.getElementById('prev-btn').disabled = (index === 0);
+            document.getElementById('next-btn').disabled = (index === slides.length - 1);
+
+            // Special focus on calculator slide
+            if (index === 4) {
+                // Ensure calculator initializes correctly if on this slide
+                document.getElementById('data-input').focus();
+            }
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlide + direction;
+            if (newIndex >= 0 && newIndex < slides.length) {
+                currentSlide = newIndex;
+                renderSlide(currentSlide);
+            }
+        }
+
+        // --- Initialization ---
+        window.onload = () => {
+            renderSlide(currentSlide);
+        };
+    </script>
+    <!-- MathJax for rendering LaTeX (Formulas) -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>
